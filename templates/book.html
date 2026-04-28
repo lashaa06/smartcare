@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Doctor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="hero">
+<h2>Select Doctor</h2>
+
+<div class="features">
+
+<div class="card">
+    <h3>🩺 Cardiologist</h3>
+    <p>Heart Specialist</p>
+    <form method="POST">
+        <input type="hidden" name="doctor" value="Cardiologist">
+        <button>Book</button>
+    </form>
+</div>
+
+<div class="card">
+    <h3>🦷 Dentist</h3>
+    <p>Dental Care</p>
+    <form method="POST">
+        <input type="hidden" name="doctor" value="Dentist">
+        <button>Book</button>
+    </form>
+</div>
+
+<div class="card">
+    <h3>👨‍⚕️ General</h3>
+    <p>General Checkup</p>
+    <form method="POST">
+        <input type="hidden" name="doctor" value="General">
+        <button>Book</button>
+    </form>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

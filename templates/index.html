@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SmartCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>✨ SmartCare</h2>
+
+    <div class="nav-links">
+        <a href="/login">Patient</a>
+        <a href="/admin">Admin</a>
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Book a Doctor Appointment</h1>
+    <p>AI-powered Smart Queue & Appointment System</p>
+
+    <div class="search-box">
+        <select>
+            <option>Select Doctor</option>
+            <option>Cardiologist</option>
+            <option>Dentist</option>
+            <option>General</option>
+        </select>
+
+        <button onclick="location.href='/login'">Book Now</button>
+    </div>
+</div>
+
+<!-- FEATURES -->
+<div class="features">
+
+    <div class="card">
+        <div class="icon">🩺</div>
+        <h3>Find Doctor</h3>
+        <p>Search by specialization</p>
+    </div>
+
+    <div class="card">
+        <div class="icon">📅</div>
+        <h3>Book Instantly</h3>
+        <p>Easy appointment scheduling</p>
+    </div>
+
+    <div class="card">
+        <div class="icon">⏱️</div>
+        <h3>Live Queue</h3>
+        <p>Track waiting time in real-time</p>
+    </div>
+
+</div>
+
+</body>
+</html>

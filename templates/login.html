@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="login-page">
+
+<div class="login-card">
+
+<h2>🩺 Patient Login</h2>
+
+<form method="POST" action="/login">
+    <input name="name" placeholder="Enter Name">
+    <input type="password" name="password" placeholder="Enter Password">
+
+    <button type="submit">Login</button>
+</form>
+
+<a href="/register">Create Account</a>
+<a href="/">Back</a>
+
+</div>
+
+</body>
+</html>

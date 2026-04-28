@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body style="display:flex; margin:0;">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <h2>⚙️ Admin</h2>
+
+    <a href="/admin_dashboard" class="active">📊 Dashboard</a>
+    <a href="/dashboard">👤 User View</a>
+    <a href="/logout">🚪 Logout</a>
+
+</div>
+
+<!-- MAIN -->
+<div class="admin-main">
+
+<h2>Admin Dashboard</h2>
+
+<!-- STATS -->
+<div class="stats">
+
+    <div class="stat-card">
+        <h3>Total Users</h3>
+        <p>{{total_users}}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Total Appointments</h3>
+        <p>{{total_appointments}}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Status</h3>
+        <p class="badge">Running</p>
+    </div>
+
+</div>
+
+<!-- CHART CARD -->
+<div class="admin-card" style="width:650px;">
+
+<h3>Appointments Analytics</h3>
+
+<canvas id="chart"></canvas>
+
+</div>
+
+<!-- USERS TABLE -->
+<div class="admin-card">
+
+<h3>All Users</h3>
+
+<table class="admin-table">
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+</tr>
+
+{% for user in users %}
+<tr>
+    <td>{{user[0]}}</td>
+    <td>{{user[1]}}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+<!-- APPOINTMENTS TABLE -->
+<div class="admin-card">
+
+<h3>All Appointments</h3>
+
+<table class="admin-table">
+<tr>
+    <th>User ID</th>
+    <th>Doctor</th>
+    <th>Queue</th>
+    <th>Action</th>
+</tr>
+
+{% for appt in appointments %}
+<tr>
+    <td>{{appt[1]}}</td>
+    <td>{{appt[2]}}</td>
+    <td><span class="badge">#{{appt[3]}}</span></td>
+    <td>
+        <a href="/delete/{{appt[0]}}" style="color:red;">Delete</a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+<!-- CHART SCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ctx = document.getElementById('chart').getContext('2d');
+
+// GRADIENT BAR
+const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+gradient.addColorStop(0, '#00e0ff');
+gradient.addColorStop(1, '#a855f7');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: {{doctor_names | tojson}},
+        datasets: [{
+            label: 'Appointments',
+            data: {{doctor_counts | tojson}},
+            backgroundColor: gradient,
+            borderRadius: 10,
+            barThickness: 40
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                labels: {
+                    color: "white",
+                    font: { size: 14 }
+                }
+            }
+        },
+        scales: {
+            x: {
+                ticks: {
+                    color: "white",
+                    font: { size: 12 }
+                },
+                grid: {
+                    color: "rgba(255,255,255,0.1)"
+                }
+            },
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    color: "white",
+                    stepSize: 1
+                },
+                grid: {
+                    color: "rgba(255,255,255,0.1)"
+                }
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>
