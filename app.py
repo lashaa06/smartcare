@@ -1,14 +1,56 @@
 from flask import Flask, render_template, request, redirect, session
 import sqlite3
+import os
 
 app = Flask(__name__)
 app.secret_key = "secret123"
 
-# DATABASE
+# ================= DATABASE INIT =================
+def init_db():
+    conn = sqlite3.connect("database.db")
+
+    conn.execute("""
+    CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY,
+        name TEXT,
+        password TEXT
+    )
+    """)
+
+    conn.execute("""
+    CREATE TABLE IF NOT EXISTS appointments (
+        id INTEGER PRIMARY KEY,
+        user_id INTEGER,
+        doctor TEXT,
+        queue INTEGER
+    )
+    """)
+
+    conn.execute("""
+    CREATE TABLE IF NOT EXISTS admin (
+        id INTEGER PRIMARY KEY,
+        username TEXT,
+        password TEXT
+    )
+    """)
+
+    # Insert admin only once
+    admin = conn.execute("SELECT * FROM admin").fetchone()
+    if not admin:
+        conn.execute("INSERT INTO admin (username, password) VALUES ('admin','admin123')")
+
+    conn.commit()
+    conn.close()
+
+# Run DB setup
+init_db()
+
+
 def get_db():
     return sqlite3.connect("database.db")
 
-# AI WAIT TIME
+
+# ================= AI WAIT TIME =================
 def predict_wait_time(queue):
     return queue * 10
 
@@ -185,5 +227,6 @@ def admin_dashboard():
     )
 
 
+# ================= RUN =================
 if __name__ == "__main__":
     app.run(debug=True)
